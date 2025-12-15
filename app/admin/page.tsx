@@ -1,5 +1,3 @@
-import Sidebar from '@/components/layout/sidebar/Sidebar'
-import { adminSections } from '@/config/admin-menu'
 import React from 'react'
 
 export default function AdminLayout({

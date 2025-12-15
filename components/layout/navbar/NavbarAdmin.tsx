@@ -18,13 +18,13 @@ export default function NavbarAdmin({
   currentPage,
   profileName,
   onLogout,
-  profileImage = '/images/default-avatar.jpg',
+  profileImage = '/images/local/default-avatar.png',
 }: NavbarProps) {
   const [notifOpen, setNotifOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
 
   return (
-    <div className="relative z-40 flex items-center justify-between bg-white px-4 py-3">
+    <div className="relative z-40 flex items-center justify-between border-b border-gray-200 bg-white px-4 py-3">
       {/* Left - Sidebar Toggle + Page Title */}
       <div className="flex items-center gap-4">
         <button
@@ -85,14 +85,14 @@ export default function NavbarAdmin({
         <div className="relative">
           <button
             onClick={() => setProfileOpen((prev) => !prev)}
-            className="cursor-pointer p-0 focus:outline-none"
+            className="h-8 w-8 cursor-pointer object-cover p-0 focus:outline-none"
           >
             <Image
               src={profileImage}
               alt="Profile"
               width={32}
               height={32}
-              className="rounded-full border border-gray-300"
+              className="h-8 w-8 rounded-full border border-gray-300 object-cover"
             />
           </button>
           {profileOpen && (

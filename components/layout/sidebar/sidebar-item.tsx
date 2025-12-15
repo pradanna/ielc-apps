@@ -28,10 +28,10 @@ export function SidebarItemView({
 
   // Class dasar untuk item menu agar rapi
   const baseItemClass = cn(
-    'flex w-full items-center justify-between rounded-l-full rounded-r-none px-3 py-2 text-sm font-medium transition-colors duration-200',
+    'flex w-full items-center justify-between rounded-l-full rounded-r-none px-3 py-2 text-sm font-medium transition-colors duration-200 text-sm cursor-pointer',
     isActive
-      ? 'bg-primary-light2 text-primary-color' // Ganti sesuai variable warna Anda
-      : 'text-gray-600 hover:bg-gray-100'
+      ? 'bg-primary text-white' // Ganti sesuai variable warna Anda
+      : 'text-gray-600 hover:bg-primary-light'
   )
 
   // 1. Jika punya Sub-Menu (Children)
@@ -44,7 +44,7 @@ export function SidebarItemView({
             className={cn(baseItemClass, isOpen && 'bg-gray-100')}
           >
             <div className="flex items-center gap-3">
-              <span className="text-xl">{item.icon}</span>
+              <span className="text-xs">{item.icon}</span>
               {isSidebarOpen && <span>{item.name}</span>}
             </div>
             {isSidebarOpen && (
@@ -91,7 +91,7 @@ export function SidebarItemView({
         <SidebarTooltip isSidebarOpen={isSidebarOpen} content={item.name}>
           <div className={baseItemClass}>
             <div className="flex items-center gap-3">
-              <span className="text-xl">{item.icon}</span>
+              <span className="text-xs">{item.icon}</span>
               {isSidebarOpen && <span>{item.name}</span>}
             </div>
           </div>

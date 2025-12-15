@@ -7,7 +7,7 @@ import { SidebarItemView } from './sidebar-item'
 import { cn } from '@/lib/utils'
 
 type SidebarProps = {
-  sections: SidebarSection[] // Kita ganti menuItems & financeItems jadi satu array sections
+  sections: SidebarSection[] // Untuk ganti menuItems & financeItems jadi satu array sections
   isSidebarOpen: boolean
   logoExtended: string
   logoSimple: string
@@ -37,12 +37,12 @@ export default function Sidebar({
   return (
     <aside
       className={cn(
-        'z-20 flex h-screen flex-col border-r bg-white shadow-sm transition-all duration-300',
-        isSidebarOpen ? 'w-64' : 'w-20' // Ubah lebar sesuai preferensi
+        'z-20 flex h-screen flex-col border-r border-gray-200 bg-white shadow-sm transition-all duration-300',
+        isSidebarOpen ? 'w-52' : 'w-20' // Ubah lebar sesuai preferensi
       )}
     >
       {/* 1. Logo Section */}
-      <div className="flex h-16 items-center justify-center border-b p-4">
+      <div className="flex items-center justify-center border-b border-gray-200 p-4">
         <Image
           src={isSidebarOpen ? logoExtended : logoSimple}
           alt="App Logo"
@@ -56,7 +56,7 @@ export default function Sidebar({
       {/* 2. Scrollable Menu Area */}
       <div className="flex-1 overflow-y-auto py-4">
         {sections.map((section, index) => (
-          <div key={index} className="mb-6 px-3">
+          <div key={index} className="mb-6 pl-3">
             {/* Render Section Title jika ada (dan sidebar sedang terbuka) */}
             {section.title && isSidebarOpen && (
               <div className="mb-2 px-3 text-xs font-semibold tracking-wider text-gray-400 uppercase">

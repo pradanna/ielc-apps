@@ -1,24 +1,23 @@
-import Sidebar from '@/components/layout/sidebar/Sidebar'
-import { adminSections } from '@/config/admin-menu'
-import React from 'react'
+import { Metadata } from 'next'
+import AdminLayoutShell from '@/components/layout/admin-layout-shell'
+
+// Clean Code: Metadata tetap jalan karena ini Server Component
+export const metadata: Metadata = {
+  title: 'Admin Dashboard',
+  description: 'Halaman administrasi',
+}
 
 export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  return (
-    <div className="flex h-screen w-full bg-gray-50">
-      {/* Panggil Sidebar dengan props yang dibutuhkan */}
-      <Sidebar
-        sections={adminSections}
-        isSidebarOpen={true} // Nanti bisa dibuat state management context jika ingin toggle
-        logoExtended="/images/logo-full.png" // Ganti dengan path logo Anda
-        logoSimple="/images/logo-icon.png" // Ganti dengan path logo Anda
-        path_active="/admin" // Nanti gunakan hook usePathname() agar dinamis
-      />
+  // Simulasi fetch data user dari session/database (Server Side)
+  // const session = await getSession();
+  const userMock = {
+    name: 'John Doe',
+    image: '/images/local/default-avatar.png',
+  }
 
-      <main className="flex-1 overflow-y-auto p-8">{children}</main>
-    </div>
-  )
+  return <AdminLayoutShell user={userMock}>{children}</AdminLayoutShell>
 }
